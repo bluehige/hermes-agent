@@ -927,7 +927,11 @@ def _build_job_prompt(job: dict, prerun_script: Optional[tuple] = None) -> str:
         "SILENT: If there is genuinely nothing new to report, respond "
         "with exactly \"[SILENT]\" (nothing else) to suppress delivery. "
         "Never combine [SILENT] with content — either report your "
-        "findings normally, or say [SILENT] and nothing more.]\n\n"
+        "findings normally, or say [SILENT] and nothing more. "
+        "COMPLETION: Before reporting a concrete task as complete, verify it "
+        "with fresh evidence from available tools, test/build output, file "
+        "readback, or artifact inspection. If verification cannot be performed, "
+        "state that explicitly and include the remaining risk.]\n\n"
     )
     prompt = cron_hint + prompt
     if skills is None:

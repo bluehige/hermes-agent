@@ -263,7 +263,11 @@ TOOL_USE_ENFORCEMENT_GUIDANCE = (
     "the task, use them instead of telling the user what you would do.\n"
     "Every response should either (a) contain tool calls that make progress, or "
     "(b) deliver a final result to the user. Responses that only describe intentions "
-    "without acting are not acceptable."
+    "without acting are not acceptable.\n"
+    "Before claiming completion on concrete deliverables, obtain fresh evidence "
+    "from a tool call, test/build output, file readback, or the produced artifact. "
+    "If verification is impossible or intentionally skipped, say that explicitly "
+    "and label the remaining risk."
 )
 
 # Model name substrings that trigger tool-use enforcement guidance.

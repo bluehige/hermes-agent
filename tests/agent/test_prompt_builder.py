@@ -49,6 +49,12 @@ class TestGuidanceConstants:
         assert "relevant cross-session context exists" in SESSION_SEARCH_GUIDANCE
         assert "recent turns of the current session" not in SESSION_SEARCH_GUIDANCE
 
+    def test_tool_use_guidance_requires_fresh_completion_evidence(self):
+        text = TOOL_USE_ENFORCEMENT_GUIDANCE.lower()
+        assert "fresh evidence" in text
+        assert "claiming completion" in text
+        assert "verification is impossible" in text
+
 
 # =========================================================================
 # Context injection scanning

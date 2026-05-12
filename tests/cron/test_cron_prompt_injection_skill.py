@@ -128,6 +128,21 @@ class TestBuildJobPromptScansSkillContent:
         assert "news-digest" in prompt
         assert "Fetch the top 5 headlines" in prompt
 
+    def test_cron_hint_requires_completion_verification(self, cron_env):
+        _, scheduler = cron_env
+        job = {
+            "id": "job-verify",
+            "name": "verify",
+            "prompt": "produce report",
+            "skills": [],
+        }
+
+        prompt = scheduler._build_job_prompt(job)
+        text = prompt.lower()
+        assert "completion:" in text
+        assert "fresh evidence" in text
+        assert "verification cannot be performed" in text
+
     def test_builtin_style_github_api_example_is_allowed(self, cron_env):
         hermes_home, scheduler = cron_env
         _plant_skill(
